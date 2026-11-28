@@ -1,8 +1,8 @@
 // Footer year
 document.querySelectorAll('.yr').forEach(el => { el.textContent = new Date().getFullYear(); });
 
-// Times-table string art: a thread from pin i to pin (mult * i mod pins).
-function weave(canvas, { pins, mult, lines, animate, color, pinColor, speed = 2 }) {
+
+function weave(canvas, { pins, mult, lines, animate, color, pinColor, speed = 5 }) {
   const ctx = canvas.getContext('2d');
   const W = canvas.width, H = canvas.height;
   const cx = W / 2, cy = H / 2, r = Math.min(W, H) / 2 - 18;
@@ -11,7 +11,7 @@ function weave(canvas, { pins, mult, lines, animate, color, pinColor, speed = 2 
     return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
   };
   let raf;
-  // A single ring instead of individual pin dots
+
   const drawPins = () => {
     ctx.strokeStyle = pinColor;
     ctx.lineWidth = W / 300;
