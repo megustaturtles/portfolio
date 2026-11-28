@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects · Allen [Surname]</title>
+<meta name="description" content="Robotics and software projects by Allen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500;62..125,700;62..125,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="who" href="../index.html">Allen [Surname]</a>
+    <nav aria-label="Main">
+      <a href="index.html" aria-current="page">Projects</a>
+      <a href="../about/index.html">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <h1>Projects</h1>
+      <p>Things I've built for robotics competitions and on my own.</p>
+    </div>
+
+    <div class="group">
+      <h2>Hardware</h2>
+
+      <article class="project" id="swerve">
+        <!-- EDIT: replace with a photo, e.g. <img src="../images/swerve.jpg" alt="Swerve module on the robot"> -->
+        <div class="thumb"><img src="../images/swerve.svg" alt="Diagram of a robot chassis with four steerable wheel modules"></div>
+        <div>
+          <h3>Differential swerve drive (FTC)</h3>
+          <p>A swerve drivetrain for FIRST Tech Challenge where each wheel can drive and steer independently. Each module uses two motors working together: spin them the same way to drive, opposite ways to turn the wheel.</p>
+          <p>I wrote the control code in Java: velocity PID on each motor, feedforward for steering, motor mixing, and filtering on the absolute encoders. I also calculated the scrub torque needed to turn a wheel in place, to check the motors could handle it, and tuned everything live with a telemetry dashboard.</p>
+          <ul class="tools" aria-label="Tools used">
+            <li>Java</li><li>FTC SDK</li><li>GoBILDA</li><li>PID control</li>
+          </ul>
+          <!-- EDIT: link to a video, GitHub repo or team page, or delete this line -->
+          <a class="link" href="#">Watch it drive</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="group">
+      <h2>Software</h2>
+
+      <article class="project" id="string-art">
+        <div class="thumb"><canvas class="string-thumb" width="480" height="360" aria-hidden="true"></canvas></div>
+        <div>
+          <h3>String art generator</h3>
+          <p>A Python program that turns a photo into string art. It places pins around a circle, then picks one thread at a time, choosing whichever line best matches the darkest parts of the image. The output is a numbered list of pins to follow and a printable PDF template.</p>
+          <p>It started as an experiment in MATLAB and grew into a full Python project.</p>
+          <ul class="tools" aria-label="Tools used">
+            <li>Python</li><li>Pillow</li><li>scikit-image</li><li>ReportLab</li>
+          </ul>
+          <!-- EDIT: check this is the right repo -->
+          <a class="link" href="https://github.com/megustaturtles/idkwheretherepowentforstringart">View on GitHub</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- EDIT: to add a project, copy one <article class="project"> block above and change the text -->
+    <div class="group">
+      <article class="project next">
+        <p>More projects coming soon.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer style="margin-top:3.5rem">© <span class="yr">2026</span> Allen [Surname]</footer>
+</div>
+<script src="../js/site.js"></script>
+</body>
+</html>
