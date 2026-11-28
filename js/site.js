@@ -2,7 +2,7 @@
 document.querySelectorAll('.yr').forEach(el => { el.textContent = new Date().getFullYear(); });
 
 // Times-table string art: a thread from pin i to pin (mult * i mod pins).
-function weave(canvas, { pins, mult, lines, animate, color, pinColor }) {
+function weave(canvas, { pins, mult, lines, animate, color, pinColor, speed = 2 }) {
   const ctx = canvas.getContext('2d');
   const W = canvas.width, H = canvas.height;
   const cx = W / 2, cy = H / 2, r = Math.min(W, H) / 2 - 18;
@@ -11,12 +11,11 @@ function weave(canvas, { pins, mult, lines, animate, color, pinColor }) {
     return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
   };
   let raf;
+  // A single ring instead of individual pin dots
   const drawPins = () => {
-    ctx.fillStyle = pinColor;
-    for (let i = 0; i < pins; i++) {
-      const [x, y] = pt(i);
-      ctx.beginPath(); ctx.arc(x, y, W / 260, 0, Math.PI * 2); ctx.fill();
-    }
+    ctx.strokeStyle = pinColor;
+    ctx.lineWidth = W / 300;
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
   };
   const line = n => {
     const i = n % pins;
@@ -27,12 +26,14 @@ function weave(canvas, { pins, mult, lines, animate, color, pinColor }) {
   function run() {
     cancelAnimationFrame(raf);
     ctx.clearRect(0, 0, W, H);
-    ctx.strokeStyle = color; ctx.lineWidth = W / 900;
     drawPins();
+    ctx.strokeStyle = color; ctx.lineWidth = W / 900;
     if (!animate) { for (let n = 0; n < lines; n++) line(n); return; }
     let n = 0;
     const step = () => {
-      for (let k = 0; k < 6 && n < lines; k++, n++) line(n);
+      // Threads drawn per frame (~60 frames/sec). Lower = slower.
+      // 2 per frame draws all 720 threads in about 6 seconds.
+      for (let k = 0; k < speed && n < lines; k++, n++) line(n);
       if (n < lines) raf = requestAnimationFrame(step);
     };
     step();
@@ -47,7 +48,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const loom = document.getElementById('loom');
 if (loom) {
   const replay = weave(loom, {
-    pins: 352, mult: 2, lines: 1000, animate: !reduceMotion,
+    pins: 352, mult: 2, lines: 720, animate: !reduceMotion,
     color: 'rgba(200, 50, 60, 0.28)', pinColor: '#17191F'
   });
   const btn = document.getElementById('replay');
