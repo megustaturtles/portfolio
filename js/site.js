@@ -47,7 +47,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const loom = document.getElementById('loom');
 if (loom) {
   const replay = weave(loom, {
-    pins: 200, mult: 2, lines: 720, animate: !reduceMotion,
+    pins: 352, mult: 2, lines: 1000, animate: !reduceMotion,
     color: 'rgba(200, 50, 60, 0.28)', pinColor: '#17191F'
   });
   const btn = document.getElementById('replay');
